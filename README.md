@@ -5,6 +5,7 @@ LOEK Economicsin yksisivuinen verkkosivusto. Staattinen sivu, joka julkaistaan G
 ## Tiedostot
 
 - `index.html`: väliaikainen etusivu ("Sivusto avautuu pian")
+- `matti.png`: henkilökuva tausta-osioon (lisää itse repositorion juureen, neliö, vähintään 400 × 400 px)
 - `esikatselu-595fgo/index.html`: varsinainen sivusto. Jaa tämä linkki: https://loek.fi/esikatselu-595fgo/
 - `fonts/`: EB Garamond ja Jost (SIL Open Font License). Fontit ovat sivuston omia, joten kävijöiden tietoja ei välity Googlelle.
 - `favicon.svg`: selainvälilehden kuvake
@@ -36,5 +37,5 @@ Kun sivusto julkaistaan virallisesti:
 Sivuston tekstit ovat tiedostossa `esikatselu-595fgo/index.html`, ja niitä voi muokata GitHubissa selaimessa (kynäkuvake). Muutos näkyy sivulla noin minuutin kuluttua.
 
 Ennen julkaisua tarkista ainakin:
-- sähköpostiosoite (`info@loek.fi`, kaksi kohtaa)
+- sähköpostiosoite (`matti@loek.fi`, molemmissa index.html-tiedostoissa)
 - esimerkkiluvut, jos laskelma päivittyy
