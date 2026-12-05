@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOEK Economics · Taloudellisten vaikutusten arviointi</title>
+<meta name="description" content="LOEK Economics laatii taloudellisten vaikutusten arvioita investoinneista ja politiikkatoimista kunnille, hankekehittäjille ja yrityksille.">
+<meta property="og:title" content="LOEK Economics">
+<meta property="og:description" content="Luvut, joihin päätöksen voi nojata. Taloudellisten vaikutusten arviointi investoinneille ja politiikkatoimille.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loek.fi/">
+<meta name="theme-color" content="#EDE9E1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#232019; --washi:#EDE9E1; --sand:#DCD3C3; --greige:#CFC6B6; --slate:#63727A;
+  --warm:#7D7467; --line:#D9D3C8; --paper:#FFFFFF; --mist:#F6F4F0;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:20}
+.skip:focus{left:8px}
+:focus-visible{outline:1.5px solid var(--slate);outline-offset:4px}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:10;background:rgba(237,233,225,.92);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.site.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.lockup{display:flex;align-items:center;gap:14px;text-decoration:none}
+.lockup svg{width:34px;height:34px;flex:none}
+.word{display:flex;flex-direction:column;line-height:1}
+.word b{font-weight:300;font-size:21px;letter-spacing:.34em;margin-right:-.34em}
+.word small{font-size:7.6px;letter-spacing:.43em;margin-top:6px;font-weight:400}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink);opacity:.78;transition:opacity .2s}
+nav a:hover{opacity:1}
+
+/* Hero */
+.hero{background:var(--washi);position:relative;overflow:hidden}
+.hero .wrap{position:relative;min-height:calc(88vh - 76px);display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:96px}
+.kicker{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);font-weight:400;margin:0 0 26px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;margin:0}
+.hero h1{font-size:clamp(46px,7vw,88px);line-height:1.02;max-width:12ch}
+.hero h1 em{font-style:italic;color:var(--slate)}
+.hero p.lede{font-size:clamp(18px,1.8vw,21px);max-width:36em;margin:34px 0 46px;color:#3b372f}
+.cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;border:1px solid var(--ink);padding:16px 26px;transition:background .25s,color .25s}
+.cta:hover{background:var(--ink);color:var(--washi)}
+.cta span{transition:transform .25s}
+.cta:hover span{transform:translateX(4px)}
+.horizon{position:absolute;right:-9vw;top:50%;width:min(62vw,720px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.horizon circle,.horizon line{fill:none;stroke:var(--greige);stroke-width:1}
+.horizon line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s .4s cubic-bezier(.6,0,.2,1) forwards}
+.horizon circle{opacity:0;animation:fade 1.8s .1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+/* Sections */
+section{padding:128px 0}
+.head{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:end;margin-bottom:72px}
+.head h2{font-size:clamp(34px,4vw,50px);line-height:1.1}
+.head p{margin:0;max-width:34em;color:#3b372f}
+.num{font-family:var(--serif);color:var(--slate);font-size:18px;display:block;margin-bottom:14px}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink)}
+.service{padding:44px 44px 48px 0;border-bottom:1px solid var(--line)}
+.service:nth-child(even){padding-left:44px;padding-right:0;border-left:1px solid var(--line)}
+.service h3{font-size:28px;line-height:1.2;margin-bottom:14px}
+.service p{margin:0 0 18px;color:#3b372f}
+.service ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--warm);display:flex;flex-wrap:wrap;gap:8px 18px}
+.service li::before{content:"";display:inline-block;width:5px;height:5px;border:1px solid var(--slate);border-radius:50%;margin-right:9px;vertical-align:middle;position:relative;top:-1px}
+
+/* Method */
+.method{background:var(--mist)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.step{background:var(--paper);padding:40px 34px 44px}
+.step .circ{width:46px;height:46px;border:1px solid var(--slate);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);color:var(--slate);font-size:20px;margin-bottom:28px}
+.step h3{font-size:24px;margin-bottom:12px}
+.step p{margin:0;font-size:16px;color:#3b372f}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.principles h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 8px}
+.principles p{margin:0;font-size:15px;color:var(--warm)}
+
+/* Example */
+.example .card{border:1px solid var(--ink);display:grid;grid-template-columns:1.05fr 1.6fr}
+.example .meta{padding:48px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.example .meta h3{font-size:32px;line-height:1.15}
+.example .meta p{margin:0;font-size:16px;color:#3b372f}
+.example .meta .note{font-size:13px;color:var(--warm)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:40px 40px 38px;border-bottom:1px solid var(--line)}
+.stat:nth-child(odd){border-right:1px solid var(--line)}
+.stat:nth-last-child(-n+2){border-bottom:0}
+.stat .v{font-family:var(--serif);font-size:clamp(36px,3.6vw,50px);line-height:1;display:block;margin-bottom:12px;white-space:nowrap}
+.stat .l{font-size:15px;color:var(--warm);line-height:1.45;display:block}
+.stat .phase{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:18px;font-weight:400}
+
+/* About */
+.about{background:var(--washi)}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about blockquote{margin:0;font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.3}
+.about blockquote em{color:var(--slate)}
+.about .text p{margin:0 0 20px;color:#3b372f}
+.facts{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--greige)}
+.facts li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--greige);font-size:16px}
+.facts li span:first-child{color:var(--warm)}
+.facts li span:last-child{text-align:right}
+
+/* Contact */
+.contact{text-align:left}
+.contact .grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end}
+.contact h2{font-size:clamp(40px,5.4vw,68px);line-height:1.05;max-width:13ch}
+.mail{display:inline-block;font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);text-decoration:none;border-bottom:1px solid var(--greige);padding-bottom:4px;margin-top:40px;transition:border-color .25s,color .25s}
+.mail:hover{border-color:var(--slate);color:var(--slate)}
+.contact .side p{margin:0 0 6px;font-size:16px;color:var(--warm)}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:14px;color:var(--warm)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .horizon line,.horizon circle{animation:none;stroke-dashoffset:0;opacity:1}
+}
+
+/* Responsive */
+@media (max-width:960px){
+  .head,.about .grid,.contact .grid{grid-template-columns:1fr;gap:28px}
+  .steps{grid-template-columns:1fr}
+  .principles{grid-template-columns:repeat(2,1fr)}
+  .example .card{grid-template-columns:1fr}
+  .example .meta{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 22px}
+  nav{display:none}
+  section{padding:88px 0}
+  .services{grid-template-columns:1fr}
+  .service,.service:nth-child(even){padding:36px 0;border-left:0}
+  .stats{grid-template-columns:1fr}
+  .stat:nth-child(odd){border-right:0}
+  .stat:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .principles{grid-template-columns:1fr}
+  .horizon{right:-40vw;width:110vw;opacity:.7}
+  .example .meta,.stat{padding:32px 26px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+
+<header class="site" id="top">
+  <div class="wrap bar">
+    <a class="lockup" href="#top" aria-label="LOEK Economics, etusivu">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#232019" stroke-width="1.6"/><line x1="4.9" y1="44.8" x2="59.1" y2="44.8" stroke="#232019" stroke-width="1.6"/></svg>
+      <span class="word"><b>LOEK</b><small>ECONOMICS</small></span>
+    </a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="#palvelut">Palvelut</a></li>
+        <li><a href="#menetelma">Menetelmä</a></li>
+        <li><a href="#esimerkki">Esimerkki</a></li>
+        <li><a href="#yhteys">Yhteystiedot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="sisalto">
+  <section class="hero" aria-labelledby="hero-title" style="padding:0">
+    <svg class="horizon" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="198"/>
+      <line x1="20.9" y1="285" x2="379.1" y2="285"/>
+    </svg>
+    <div class="wrap">
+      <p class="kicker">Taloudellisten vaikutusten arviointi</p>
+      <h1 id="hero-title">Luvut, joihin päätöksen voi <em>nojata</em></h1>
+      <p class="lede">LOEK Economics arvioi investointien ja politiikkatoimien taloudelliset vaikutukset kunnille, hankekehittäjille ja yrityksille. Tutkimustason menetelmät, avoimet oletukset ja tulokset, jotka kestävät tarkastelun.</p>
+      <div><a class="cta" href="#yhteys">Ota yhteyttä <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section id="palvelut" aria-labelledby="palvelut-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">01</span><h2 id="palvelut-title">Palvelut</h2></div>
+        <p>Selvitykset hankkeiden suunnitteluun, lupaprosesseihin ja päätöksentekoon. Jokainen laskelma tehdään hankkeen omilla tiedoilla, ja oletukset kirjataan näkyviin.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <h3>Aluetaloudelliset vaikutukset</h3>
+          <p>Kuinka paljon investoinnin rakentaminen ja käyttö synnyttävät tuotosta, arvonlisää, työllisyyttä ja kotitalouksien tuloja, ja mille toimialoille vaikutukset kohdistuvat.</p>
+          <ul><li>Panos-tuotosmalli</li><li>Rakentaminen ja käyttö</li><li>Herkkyystarkastelut</li></ul>
+        </article>
+        <article class="service reveal">
+          <h3>Kiinteistöverolaskelmat</h3>
+          <p>Arvio hankkeen sijaintikunnalle kertyvästä kiinteistöverosta koko elinkaaren ajalta, verotusarvon ikäalennukset ja skenaariot mukaan lukien.</p>
+          <ul><li>Datakeskukset</li><li>Tuuli- ja aurinkovoima</li><li>Teollisuus</li></ul>
+        </article>
+        <article class="service reveal">
+          <h3>Politiikka-arvioinnit</h3>
+          <p>Toimivatko tuet, sääntely ja kannustimet niin kuin oli tarkoitus? Vaikuttavuusarviointi kvasikokeellisilla menetelmillä ja paikkatietoaineistoilla.</p>
+          <ul><li>Kausaalinen päättely</li><li>Paikkatietoekonometria</li><li>Rekisteriaineistot</li></ul>
+        </article>
+        <article class="service reveal">
+          <h3>Ympäristö- ja luonnonvaratalous</h3>
+          <p>Metsä-, energia- ja ympäristöpolitiikan taloudellinen analyysi: hiilensidonta, hiilivuoto, maankäyttö ja luonnonvarojen arvo.</p>
+          <ul><li>Metsätalous</li><li>Hiilipolitiikka</li><li>Dynaaminen optimointi</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menetelma" class="method" aria-labelledby="menetelma-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">02</span><h2 id="menetelma-title">Menetelmä</h2></div>
+        <p>Vaikutusarviot perustuvat Tilastokeskuksen kansalliseen panos-tuotostaulukkoon ja omaan, avoimesti dokumentoituun malliin.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="circ">1</div>
+          <h3>Hankkeen hankinnat</h3>
+          <p>Investointi ja käyttökulut kohdistetaan 64 toimialalle. Tuonti, verot sekä kaupan ja kuljetuksen marginaalit erotetaan, jotta mukaan tulee vain Suomeen jäävä kysyntä.</p>
+        </div>
+        <div class="step reveal">
+          <div class="circ">2</div>
+          <h3>Tuotantoketjut</h3>
+          <p>Malli laskee, kuinka paljon tuotantoa kysyntä synnyttää toimittajilla ja niiden toimittajilla. Tulos erittelee välittömät ja välilliset vaikutukset.</p>
+        </div>
+        <div class="step reveal">
+          <div class="circ">3</div>
+          <h3>Kotitalouksien kulutus</h3>
+          <p>Tuotannosta syntyvät palkka- ja yrittäjätulot kasvattavat kulutusta, joka lisää tuotantoa edelleen. Kerrannaisvaikutukset näytetään erikseen.</p>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="reveal"><h4>Avoimet oletukset</h4><p>Jokainen syöte ja lähde kirjataan raporttiin.</p></div>
+        <div class="reveal"><h4>Vaihteluvälit</h4><p>Epävarmat oletukset esitetään skenaarioina, ei yhtenä lukuna.</p></div>
+        <div class="reveal"><h4>Rehelliset rajaukset</h4><p>Brutto- ja nettovaikutukset erotetaan toisistaan.</p></div>
+        <div class="reveal"><h4>Julkinen data</h4><p>Tilastokeskuksen ja viranomaisten aineistot ovat tarkistettavissa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="esimerkki" class="example" aria-labelledby="esimerkki-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">03</span><h2 id="esimerkki-title">Esimerkki</h2></div>
+        <p>Havainnollistava laskelma esimerkkihankkeesta. Hanke ja lähtötiedot ovat kuvitteellisia, ja ne on johdettu julkisista kustannus- ja hintatiedoista.</p>
+      </div>
+      <div class="card reveal">
+        <div class="meta">
+          <div>
+            <h3>100 MW:n datakeskus, investointi 1 000 M€</h3>
+            <p style="margin-top:18px">Rakentamisen ja käytön taloudelliset vaikutukset Suomessa sekä sijaintikunnan kiinteistöverokertymä.</p>
+          </div>
+          <p class="note">Kokonaisvaikutukset sisältävät tuotantoketjujen ja kotitalouksien kulutuksen kerrannaisvaikutukset. Esimerkkiraportti on saatavilla pyynnöstä.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="phase">Rakentaminen</span><span class="v">6&nbsp;340</span><span class="l">henkilötyövuotta koko rakennusaikana</span></div>
+          <div class="stat"><span class="phase">Rakentaminen</span><span class="v">550&nbsp;M€</span><span class="l">arvonlisää Suomeen</span></div>
+          <div class="stat"><span class="phase">Käyttö</span><span class="v">360</span><span class="l">henkilötyövuotta vuodessa</span></div>
+          <div class="stat"><span class="phase">Käyttö</span><span class="v">2,5–10,5&nbsp;M€</span><span class="l">kiinteistöveroa sijaintikunnalle vuodessa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="tausta-title">
+    <div class="wrap grid">
+      <div class="reveal">
+        <span class="num">04</span>
+        <h2 id="tausta-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tausta</h2>
+        <blockquote>Pieni toimisto, tutkimuksen <em>menetelmät</em> ja suora yhteys tekijään.</blockquote>
+      </div>
+      <div class="text reveal">
+        <p>LOEK Economicsin taustalla on tohtoritason osaaminen ympäristö- ja luonnonvarataloustieteestä, kausaalisesta päättelystä ja paikkatietoekonometriasta. Tutkimustyötä on julkaistu kansainvälisissä taloustieteen lehdissä.</p>
+        <p>Asiakas keskustelee suoraan analyysin tekijän kanssa. Siksi selvitykset valmistuvat nopeasti ja kustannustehokkaasti, ja jokaisen luvun alkuperä on selitettävissä.</p>
+        <ul class="facts">
+          <li><span>Toimiala</span><span>Taloustieteellinen konsultointi</span></li>
+          <li><span>Kotipaikka</span><span>Helsinki</span></li>
+          <li><span>Kielet</span><span>suomi, englanti</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="yhteys" class="contact" aria-labelledby="yhteys-title">
+    <div class="wrap grid">
+      <div class="reveal">
+        <span class="num">05</span>
+        <h2 id="yhteys-title">Kerro hankkeestasi</h2>
+        <a class="mail" href="mailto:info@loek.fi">info@loek.fi</a>
+      </div>
+      <div class="side reveal">
+        <p>LOEK Economics Oy</p>
+        <p>Helsinki</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> LOEK Economics Oy</span>
+    <span>loek.fi</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
+  var h=document.querySelector('header.site');
+  var onScroll=function(){ h.classList.toggle('scrolled', window.scrollY>8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
