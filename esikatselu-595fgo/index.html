@@ -7,7 +7,7 @@
 <title>LOEK Economics · Taloudellisten vaikutusten arviointi</title>
 <meta name="description" content="LOEK Economics laatii taloudellisten vaikutusten arvioita investoinneista ja politiikkatoimista kunnille, hankekehittäjille ja yrityksille.">
 <meta property="og:title" content="LOEK Economics">
-<meta property="og:description" content="Ymmärrä päätöstesi taloudelliset vaikutukset. Taloustieteellistä analyysia julkishallinnolle, hankekehittäjille ja yrityksille.">
+<meta property="og:description" content="Tietoa päätöksenteon tueksi. Taloustieteellisiä vaikutusarviointeja investoinneille, hankkeille ja politiikkatoimille. Erityisosaamisena metsä-, energia- ja luonnonvarakysymykset.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loek.fi/esikatselu-595fgo/">
 <meta name="theme-color" content="#EDE9E1">
@@ -113,10 +113,14 @@ section{padding:128px 0}
 
 /* About */
 .about{background:var(--washi)}
-.about .grid{display:grid;grid-template-columns:auto 1fr;gap:88px;align-items:center}
-.about h2{font-size:clamp(30px,3.2vw,42px);line-height:1.2;max-width:16ch;margin-bottom:26px}
-.about h2 em{color:var(--slate)}
-.about .text p{margin:0;color:#3b372f;max-width:30em}
+.about h2{font-size:clamp(34px,4vw,50px);line-height:1.1;margin-bottom:64px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.person{margin:0}
+.person .portrait{width:100%;max-width:280px}
+.person figcaption{margin-top:24px;display:flex;flex-direction:column;gap:2px;font-size:16px;color:var(--warm)}
+.person figcaption b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);line-height:1.25}
+.person figcaption a{text-decoration:none;border-bottom:1px solid var(--greige);align-self:flex-start;transition:border-color .25s,color .25s}
+.person figcaption a:hover{border-color:var(--slate);color:var(--slate)}
 
 /* Contact */
 .contact{text-align:left}
@@ -147,7 +151,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .bars li.other .fill{background:var(--greige)}
 .chart.in .fill{width:var(--w)}
 .bars .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-.chart .src{margin:28px 0 0;font-size:13px;color:var(--warm)}
 @media (prefers-reduced-motion:reduce){.bars .fill{transition:none;width:var(--w)}}
 @media (max-width:760px){
   .chart{padding:32px 22px}
@@ -167,8 +170,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* Responsive */
 @media (max-width:960px){
-  .head,.about .grid,.contact .grid{grid-template-columns:1fr;gap:28px}
-  .about .grid{gap:44px}
+  .head,.contact .grid{grid-template-columns:1fr;gap:28px}
+  .people{gap:32px}
   .steps{grid-template-columns:1fr}
   .principles{grid-template-columns:repeat(2,1fr)}
   .example .card{grid-template-columns:1fr}
@@ -185,6 +188,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .stat:nth-child(odd){border-right:0}
   .stat:nth-last-child(2){border-bottom:1px solid var(--line)}
   .principles{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr;gap:48px}
+  .person .portrait{max-width:240px}
+  .about h2{margin-bottom:44px}
   .horizon{right:-40vw;width:110vw;opacity:.7}
   .example .meta,.stat{padding:32px 26px}
 }
@@ -215,9 +221,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <line x1="20.9" y1="285" x2="379.1" y2="285"/>
     </svg>
     <div class="wrap">
-      <p class="kicker">Taloudellisten vaikutusten arviointi</p>
-      <h1 id="hero-title">Ymmärrä päätöstesi <em>taloudelliset vaikutukset</em></h1>
-      <p class="lede">LOEK Economics tarjoaa vankkaa taloustieteellistä analyysia julkishallinnolle, hankekehittäjille ja yrityksille. Päätösten systemaattinen tarkastelu auttaa päättäjiä tekemään parempia päätöksiä ja selkeämpiä tarinoita.</p>
+      <h1 id="hero-title">Tietoa <em>päätöksenteon tueksi</em></h1>
+      <p class="lede">Taloustieteellisiä vaikutusarviointeja investoinneille, hankkeille ja politiikkatoimille. Erityisosaamisena metsä-, energia- ja luonnonvarakysymykset.</p>
       <div><a class="cta" href="#yhteys">Ota yhteyttä <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
@@ -261,19 +266,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><span class="lab">Liikkeenjohdon palvelut</span><span class="track"><span class="fill" style="--w:9.9%"></span></span><span class="val">210</span></li>
           <li class="other"><span class="lab">Muut toimialat</span><span class="track"><span class="fill" style="--w:86.4%"></span></span><span class="val">1 840</span></li>
         </ul>
-        <p class="src">Kokonaisvaikutus sisältää tuotantoketjujen ja kotitalouksien kulutuksen kerrannaisvaikutukset. Luvut pyöristetty kymmeniin. Lähde: LOEK Economicsin panos-tuotosmalli.</p>
       </figure>
     </div>
   </section>
 
-  <section class="about" aria-labelledby="tausta-title">
-    <div class="wrap grid">
-      <div class="reveal">
-        <div class="portrait"><img src="../matti.png" alt="Matti, LOEK Economics" width="720" height="720" loading="lazy" onerror="this.remove()"></div>
-      </div>
-      <div class="text reveal">
-        <h2 id="tausta-title">Pieni toimisto, tutkimuksen <em>menetelmät</em> ja suora yhteys tekijään</h2>
-        <p>Tohtoritason osaamista ympäristö- ja luonnonvarataloustieteestä ja vaikutusarvioinnista. Asiakas keskustelee suoraan analyysin tekijän kanssa.</p>
+  <section id="tekijat" class="about" aria-labelledby="tekijat-title">
+    <div class="wrap">
+      <h2 id="tekijat-title" class="reveal">Tekijät</h2>
+      <div class="people">
+        <figure class="person reveal">
+          <div class="portrait"><img src="../matti.png" alt="Matti Laukkanen" width="720" height="720" loading="lazy" onerror="this.remove()"></div>
+          <figcaption><b>Matti Laukkanen</b><span>osakas</span><a href="mailto:matti@loek.fi">matti@loek.fi</a></figcaption>
+        </figure>
+        <figure class="person reveal">
+          <div class="portrait" aria-hidden="true"></div>
+          <figcaption><b>tba</b></figcaption>
+        </figure>
+        <figure class="person reveal">
+          <div class="portrait" aria-hidden="true"></div>
+          <figcaption><b>tba</b></figcaption>
+        </figure>
       </div>
     </div>
   </section>
