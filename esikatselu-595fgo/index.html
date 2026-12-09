@@ -136,6 +136,8 @@ section{padding:128px 0}
 .form input[aria-invalid="true"]{border-color:#9b4a3c}
 .form .actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:6px}
 .form button.cta{background:none;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+.form .hp{display:none}
+.form button.cta[disabled]{opacity:.5;cursor:wait}
 .form .status{margin:0;font-size:15px;color:var(--warm);max-width:30em}
 .contact .side p{margin:0 0 6px;font-size:16px;color:var(--warm)}
 
@@ -304,26 +306,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="wrap grid">
       <div class="reveal">
         <h2 id="yhteys-title">Kerro hankkeestasi</h2>
-        <form class="form" id="lomake" novalidate>
+        <form class="form" id="lomake" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Web3Forms-avain: saat sen osoitteesta web3forms.com antamalla sähköpostiosoitteen matti@loek.fi. Avain on julkinen. -->
+          <input type="hidden" name="access_key" value="WEB3FORMS-AVAIN">
+          <input type="hidden" name="subject" value="Yhteydenotto loek.fi-sivulta">
+          <input type="hidden" name="from_name" value="loek.fi">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
             <label for="f-nimi">Nimi</label>
-            <input id="f-nimi" name="nimi" type="text" autocomplete="name" required>
+            <input id="f-nimi" name="Nimi" type="text" autocomplete="name" required>
           </div>
           <div class="row">
             <label for="f-org">Organisaatio</label>
-            <input id="f-org" name="organisaatio" type="text" autocomplete="organization">
+            <input id="f-org" name="Organisaatio" type="text" autocomplete="organization">
           </div>
           <div class="row">
             <label for="f-puh">Puhelinnumero</label>
-            <input id="f-puh" name="puhelin" type="tel" autocomplete="tel">
+            <input id="f-puh" name="Puhelinnumero" type="tel" autocomplete="tel">
           </div>
           <div class="row">
             <label for="f-email">Sähköposti</label>
-            <input id="f-email" name="sahkoposti" type="email" autocomplete="email" required>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="row full">
             <label for="f-lisa">Lisätiedot</label>
-            <textarea id="f-lisa" name="lisatiedot" rows="6">Hei, ole minuun yhteydessä.</textarea>
+            <textarea id="f-lisa" name="Lisätiedot" rows="6">Hei, ole minuun yhteydessä.</textarea>
           </div>
           <div class="full actions">
             <button type="submit" class="cta">Lähetä <span aria-hidden="true">→</span></button>
@@ -352,23 +359,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   var h=document.querySelector('header.site');
   var onScroll=function(){ h.classList.toggle('scrolled', window.scrollY>8); };
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  // Yhteydenottolomake: sivu on staattinen, joten lomake avaa kävijän sähköpostiohjelman valmiilla viestillä.
+  // Yhteydenottolomake: viesti lähetetään Web3Forms-palvelun kautta osoitteeseen matti@loek.fi.
   var f=document.getElementById('lomake');
-  if(f){
+  if(f && window.fetch){
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var st=document.getElementById('f-status'), ok=true;
+      var st=document.getElementById('f-status'), btn=f.querySelector('button[type=submit]'), ok=true;
       ['f-nimi','f-email'].forEach(function(id){
         var el=document.getElementById(id), bad=!el.value.trim()||(el.type==='email'&&!el.checkValidity());
         el.setAttribute('aria-invalid',bad?'true':'false'); if(bad&&ok){el.focus(); ok=false;}
       });
       if(!ok){ st.textContent='Täytä nimi ja toimiva sähköpostiosoite.'; return; }
-      var v=function(n){return f.elements[n].value.trim();};
-      var org=v('organisaatio');
-      var subject='Yhteydenotto: '+v('nimi')+(org?', '+org:'');
-      var body=v('lisatiedot')+'\n\n'+v('nimi')+(org?'\n'+org:'')+(v('puhelin')?'\n'+v('puhelin'):'')+'\n'+v('sahkoposti');
-      window.location.href='mailto:matti@loek.fi?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      st.textContent='Sähköpostiohjelmasi avautuu valmiilla viestillä. Jos se ei avaudu, lähetä viesti osoitteeseen matti@loek.fi.';
+      var data={}; new FormData(f).forEach(function(v,k){ data[k]=v; });
+      data.subject='Yhteydenotto: '+data['Nimi']+(data['Organisaatio']?', '+data['Organisaatio']:'');
+      btn.disabled=true; st.textContent='Lähetetään…';
+      fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){ return r.ok && j.success; }); })
+        .then(function(sent){
+          if(sent){ f.reset(); st.textContent='Kiitos! Viestisi on lähetetty, ja palaamme asiaan pian.'; }
+          else { st.textContent='Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen matti@loek.fi.'; }
+        })
+        .catch(function(){ st.textContent='Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen matti@loek.fi.'; })
+        .then(function(){ btn.disabled=false; });
     });
   }
   var els=document.querySelectorAll('.reveal');
