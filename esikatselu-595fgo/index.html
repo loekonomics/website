@@ -114,32 +114,16 @@ section{padding:128px 0}
 /* About */
 .about{background:var(--washi)}
 .about h2{font-size:clamp(34px,4vw,50px);line-height:1.1;margin-bottom:64px}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
-.person{margin:0}
-.person .portrait{width:100%;max-width:280px}
-.person figcaption{margin-top:24px;display:flex;flex-direction:column;gap:2px;font-size:16px;color:var(--warm)}
-.person figcaption b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);line-height:1.25}
-.person figcaption a{text-decoration:none;border-bottom:1px solid var(--greige);align-self:flex-start;transition:border-color .25s,color .25s}
-.person figcaption a:hover{border-color:var(--slate);color:var(--slate)}
-
-/* Contact */
-.contact{text-align:left}
-.contact .grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start}
-.contact h2{font-size:clamp(40px,5.4vw,68px);line-height:1.05;max-width:13ch}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:48px;max-width:760px}
-.form .row{display:flex;flex-direction:column;gap:8px}
-.form .full{grid-column:1 / -1}
-.form label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--warm)}
-.form input,.form textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid var(--greige);border-radius:0;padding:13px 15px;width:100%;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.form textarea{resize:vertical;min-height:160px;line-height:1.55}
-.form input:focus,.form textarea:focus{outline:none;border-color:var(--slate)}
-.form input[aria-invalid="true"]{border-color:#9b4a3c}
-.form .actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:6px}
-.form button.cta{background:none;color:var(--ink);cursor:pointer;font-family:var(--sans)}
-.form .hp{display:none}
-.form button.cta[disabled]{opacity:.5;cursor:wait}
-.form .status{margin:0;font-size:15px;color:var(--warm);max-width:30em}
-.contact .side p{margin:0 0 6px;font-size:16px;color:var(--warm)}
+.person{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:72px;align-items:center;max-width:980px}
+.person .portrait{width:100%}
+.person h3{font-size:clamp(28px,2.6vw,34px);line-height:1.15}
+.person .role{margin:6px 0 0;font-size:16px;letter-spacing:.06em;color:var(--warm)}
+.reach{list-style:none;margin:28px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 40px}
+.reach li{display:flex;align-items:center;gap:12px;font-size:17px}
+.reach svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--slate);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.reach a{text-decoration:none;border-bottom:1px solid var(--greige);transition:border-color .25s,color .25s;cursor:pointer}
+.reach a:hover{border-color:var(--slate);color:var(--slate)}
+.person .bio{margin:24px 0 0;color:#3b372f;max-width:34em}
 
 footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:14px;color:var(--warm)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -181,8 +165,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* Responsive */
 @media (max-width:960px){
-  .head,.contact .grid{grid-template-columns:1fr;gap:28px}
-  .people{gap:32px}
+  .head{grid-template-columns:1fr;gap:28px}
+  .person{grid-template-columns:240px minmax(0,1fr);gap:44px}
   .steps{grid-template-columns:1fr}
   .principles{grid-template-columns:repeat(2,1fr)}
   .example .card{grid-template-columns:1fr}
@@ -199,9 +183,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .stat:nth-child(odd){border-right:0}
   .stat:nth-last-child(2){border-bottom:1px solid var(--line)}
   .principles{grid-template-columns:1fr}
-  .form{grid-template-columns:1fr;gap:22px;margin-top:36px}
-  .people{grid-template-columns:1fr;gap:48px}
-  .person .portrait{max-width:240px}
+  .person{grid-template-columns:1fr;gap:32px}
+  .person .portrait{max-width:220px}
   .about h2{margin-bottom:44px}
   .horizon{right:-40vw;width:110vw;opacity:.7}
   .example .meta,.stat{padding:32px 26px}
@@ -282,65 +265,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="tekijat" class="about" aria-labelledby="tekijat-title">
+  <section id="yhteys" class="about" aria-labelledby="yhteys-title">
     <div class="wrap">
-      <h2 id="tekijat-title" class="reveal">Tekijät</h2>
-      <div class="people">
-        <figure class="person reveal">
-          <div class="portrait"><img src="../matti.png" alt="Matti Laukkanen" width="720" height="720" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Matti Laukkanen</b><span>osakas</span><a href="mailto:matti@loek.fi">matti@loek.fi</a></figcaption>
-        </figure>
-        <figure class="person reveal">
-          <div class="portrait" aria-hidden="true"></div>
-          <figcaption><b>tba</b></figcaption>
-        </figure>
-        <figure class="person reveal">
-          <div class="portrait" aria-hidden="true"></div>
-          <figcaption><b>tba</b></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="yhteys" class="contact" aria-labelledby="yhteys-title">
-    <div class="wrap grid">
-      <div class="reveal">
-        <h2 id="yhteys-title">Kerro hankkeestasi</h2>
-        <form class="form" id="lomake" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <!-- Web3Forms-avain: saat sen osoitteesta web3forms.com antamalla sähköpostiosoitteen matti@loek.fi. Avain on julkinen. -->
-          <input type="hidden" name="access_key" value="c5dde92b-1eb9-4114-8738-0efb4f5712d6">
-          <input type="hidden" name="subject" value="Yhteydenotto loek.fi-sivulta">
-          <input type="hidden" name="from_name" value="loek.fi">
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="row">
-            <label for="f-nimi">Nimi</label>
-            <input id="f-nimi" name="Nimi" type="text" autocomplete="name" required>
-          </div>
-          <div class="row">
-            <label for="f-org">Organisaatio</label>
-            <input id="f-org" name="Organisaatio" type="text" autocomplete="organization">
-          </div>
-          <div class="row">
-            <label for="f-puh">Puhelinnumero</label>
-            <input id="f-puh" name="Puhelinnumero" type="tel" autocomplete="tel">
-          </div>
-          <div class="row">
-            <label for="f-email">Sähköposti</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="row full">
-            <label for="f-lisa">Lisätiedot</label>
-            <textarea id="f-lisa" name="Lisätiedot" rows="6">Hei, ole minuun yhteydessä.</textarea>
-          </div>
-          <div class="full actions">
-            <button type="submit" class="cta">Lähetä <span aria-hidden="true">→</span></button>
-            <p class="status" id="f-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-      </div>
-      <div class="side reveal">
-        <p>LOEK Economics Oy</p>
-        <p>Helsinki</p>
+      <h2 id="yhteys-title" class="reveal">Ota yhteyttä</h2>
+      <div class="person reveal">
+        <div class="portrait"><img src="../matti.png" alt="Matti Laukkanen" width="720" height="720" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>Matti Laukkanen</h3>
+          <p class="role">MMT, Ekonomisti</p>
+          <ul class="reach">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><a class="em" data-u="matti" data-d="loek.fi">matti(at)loek.fi</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a11.5 11.5 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a1.6 1.6 0 0 1-1.7 1.6A16.7 16.7 0 0 1 5 5.2a1.6 1.6 0 0 1 1.6-1.7z"/></svg><a href="tel:+358405112713">040-5112713</a></li>
+          </ul>
+          <p class="bio">Matilla on lähes kymmenen vuoden kokemus taloustieteellisestä mallinnuksesta ja matemaattisesta optimoinnista. Hän on väitellyt tohtoriksi ympäristö- ja luonnonvarataloustieteestä Helsingin yliopistosta. Loekissa Matti vastaa taloudellisten vaikutusten arvioinneista ja aluetalousanalyyseista.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -348,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y">2026</span> LOEK Economics Oy</span>
+    <span>© <span id="y">2026</span> LOEK Economics Oy · Y-tunnus 3648565-2</span>
     <span>loek.fi</span>
   </div>
 </footer>
@@ -359,30 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   var h=document.querySelector('header.site');
   var onScroll=function(){ h.classList.toggle('scrolled', window.scrollY>8); };
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  // Yhteydenottolomake: viesti lähetetään Web3Forms-palvelun kautta osoitteeseen matti@loek.fi.
-  var f=document.getElementById('lomake');
-  if(f && window.fetch){
-    f.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      var st=document.getElementById('f-status'), btn=f.querySelector('button[type=submit]'), ok=true;
-      ['f-nimi','f-email'].forEach(function(id){
-        var el=document.getElementById(id), bad=!el.value.trim()||(el.type==='email'&&!el.checkValidity());
-        el.setAttribute('aria-invalid',bad?'true':'false'); if(bad&&ok){el.focus(); ok=false;}
-      });
-      if(!ok){ st.textContent='Täytä nimi ja toimiva sähköpostiosoite.'; return; }
-      var data={}; new FormData(f).forEach(function(v,k){ data[k]=v; });
-      data.subject='Yhteydenotto: '+data['Nimi']+(data['Organisaatio']?', '+data['Organisaatio']:'');
-      btn.disabled=true; st.textContent='Lähetetään…';
-      fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){ return r.json().then(function(j){ return r.ok && j.success; }); })
-        .then(function(sent){
-          if(sent){ f.reset(); st.textContent='Kiitos! Viestisi on lähetetty, ja palaamme asiaan pian.'; }
-          else { st.textContent='Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen matti@loek.fi.'; }
-        })
-        .catch(function(){ st.textContent='Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen matti@loek.fi.'; })
-        .then(function(){ btn.disabled=false; });
-    });
-  }
+  // Sähköpostilinkki koostetaan vasta selaimessa, jotta osoite ei ole sellaisenaan roskapostittajien haettavissa.
+  document.querySelectorAll('a.em').forEach(function(a){ a.href='mailto:'+a.dataset.u+'@'+a.dataset.d; });
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
   var io=new IntersectionObserver(function(entries){
