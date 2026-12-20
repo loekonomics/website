@@ -5,7 +5,7 @@ LOEK Economicsin yksisivuinen verkkosivusto. Staattinen sivu, joka julkaistaan G
 ## Tiedostot
 
 - `index.html`: väliaikainen etusivu ("Sivusto avautuu pian")
-- `matti.png`: henkilökuva tausta-osioon (lisää itse repositorion juureen, neliö, vähintään 400 × 400 px)
+- `matti.jpg`: henkilökuva Ota yhteyttä -osioon (neliö, 720 × 720 px)
 - `esikatselu-595fgo/index.html`: varsinainen sivusto. Jaa tämä linkki: https://loek.fi/esikatselu-595fgo/
 - `fonts/`: EB Garamond ja Jost (SIL Open Font License). Fontit ovat sivuston omia, joten kävijöiden tietoja ei välity Googlelle.
 - `favicon.svg`: selainvälilehden kuvake
